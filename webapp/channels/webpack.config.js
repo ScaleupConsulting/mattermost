@@ -423,9 +423,10 @@ config.plugins.push(new webpack.DefinePlugin({
 
 if (targetIsDevServer) {
     const proxyToServer = {
-        logLevel: 'silent',
+        logLevel: 'debug',
         target: process.env.MM_SERVICESETTINGS_SITEURL ?? 'http://localhost:8065',
         xfwd: true,
+        secure: false,
     };
 
     config = {
